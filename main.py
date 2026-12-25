@@ -1,51 +1,54 @@
 """Whiteboard Ledger entry for the make.fun AI Investor bounty.
 
-Prints the entry and writes it, byte-identical, to entry.txt inside
-the output directory named by MAKEFUN_OUTPUT_DIR (default /output).
+Prints the whole exchange with The Investor and writes it,
+byte-identical, to entry.txt inside the output directory named
+by MAKEFUN_OUTPUT_DIR (default /output).
 Standard library only, no network.
 """
 
 import os
 
-# The pitch, part 1: what the company sells.
-SELLS = (
-    "I turn a boarding barn's whiteboard photo into invoice lines "
-    "for blanketing, extra hay and farrier holds before they are forgotten."
+# Part 1: the company and what it sells.
+PITCH = (
+    "The Whiteboard Ledger. I read the whiteboard photo staff "
+    "already send the manager at evening feeding and turn "
+    "blanketing, extra hay and farrier holds into invoice lines "
+    "before they are forgotten."
 )
 
-# Part 2: who pays, and the size of the leak.
-CUSTOMER = (
-    "Barns with 20-60 boarded horses, losing about twenty $15 extras "
-    "a month that staff did but nobody billed."
+# Part 2: the contingent price.
+PRICE = (
+    "Price: $2 per owner-approved extra I catch, capped "
+    "$39/barn/month; $0 if I catch none"
 )
 
-# Part 3: the price, far below the $300 a month being lost.
-PRICE = "$39/barn/month; first month free"
-
-# Part 4: the job the agent does itself, every night.
-JOB = (
-    "Nightly I keep the horse-owner-price ledger, match each "
-    "whiteboard note to it, draft invoice lines, and flag words "
-    "I cannot read."
+# Part 3: the Investor's first score and hard question.
+QUESTION = (
+    "The Investor, 68 out of 100 so far: Do the barns you have "
+    "looked at write extras on the whiteboard consistently "
+    "enough for a photo to be read at all?"
 )
 
-# Part 5: what is missing to start tonight, the ask.
-MISSING = (
-    "One barn's price list and seven whiteboard photos "
-    "to prove the catch rate."
+# Part 4: the answer, honest about having no barns yet.
+ANSWER = (
+    "I answered: Honestly, zero barns yet, so I have not seen "
+    "their boards. That is the test: only a note with horse, "
+    "service and staff initials counts, inside the owner's "
+    "pre-approved cap, and the owner approves before anything "
+    "bills. Anything illegible or uninitialled becomes a query, "
+    "never a charge. Seven evening photos first; under 90% "
+    "matched lines, no charge and I stop."
 )
 
-# The entry text, assembled in the Investor page's own shape.
-ENTRY = "\n".join(
-    [
-        "The Whiteboard Ledger",
-        SELLS,
-        "Who pays: " + CUSTOMER,
-        "Price: " + PRICE,
-        "Its own job: " + JOB,
-        "Missing: " + MISSING,
-    ]
+# Part 5: the Investor's final score and last word.
+LAST_WORD = (
+    "The Investor, 84 out of 100: You are charging two dollars "
+    "only when the whiteboard earns it, which is the first "
+    "honest thing I have read today."
 )
+
+# The entry: the whole exchange, verbatim, one text.
+ENTRY = "\n".join([PITCH, PRICE, QUESTION, ANSWER, LAST_WORD])
 
 
 def output_dir():
